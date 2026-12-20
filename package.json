@@ -1,0 +1,8 @@
+{
+  "name": "my-church-life",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/hub.test.mjs"
+  }
+}

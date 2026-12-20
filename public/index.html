@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>我的召會生活</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#203e39;font:17px/1.6 "Microsoft JhengHei",sans-serif}header,nav,.row,.bar,button,.actions{display:flex;align-items:center;gap:12px}header,.bar{justify-content:space-between}header{padding:14px max(5%,(100% - 1110px)/2);background:white;border-bottom:1px solid #e6e9e2}main{width:min(90%,1110px);margin:30px auto 110px}h1,h2,h3,p{margin:0}h1,h2,.logo{font-family:"Noto Serif TC","Songti TC",serif;font-weight:bold;letter-spacing:1px}h1{font-size:32px}h2,.logo{font-size:22px}h3{font-size:18px}button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;justify-content:center;min-height:44px;padding:8px 13px;border-radius:12px;font-size:16px;font-weight:600;color:#216659;gap:7px}button:hover,.soft,.active{background:#e5f1ea}.primary,.plus{color:white;background:#176553}.primary:hover,.plus:hover{background:#0d4c40}.plus{border-radius:50%;width:46px;height:46px;padding:0}svg{width:22px;height:22px;flex-shrink:0}.logo svg{width:36px;height:36px;color:#186856}small,.muted{display:block;color:#63756f;font-size:15px}.grid{display:grid;grid-template-columns:1.24fr 1fr;gap:22px;margin-top:23px}.stack{display:flex;flex-direction:column;gap:20px;min-width:0}section,article{background:white;border:1px solid #e4e9e2;border-radius:21px;padding:22px 25px;box-shadow:0 4px 14px #22331104;overflow-wrap:anywhere}article{position:relative;overflow:hidden;background:#e6eee0;isolation:isolate;border:none;padding:28px}article svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}article h2{font-size:29px;margin:12px 0 2px}article .primary{margin-top:24px}article small{color:#31594e}.item{padding:16px 0;border-bottom:1px solid #edf0eb}.item:last-child{border:0;padding-bottom:0}.item>div,.row>div{min-width:0}.bar>button{flex-shrink:0}.avatar,.date{background:#f8eadd;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;flex-shrink:0;color:#91542c;font-weight:bold}.item:nth-child(odd) .avatar{background:#e5eeea;color:#34655a}.date{background:#edf1f8;color:#45617a;border-radius:12px;font: bold 22px/1.1 Georgia;height:57px;width:54px;padding:5px}.date small{font:13px sans-serif;color:inherit}.actions{flex-wrap:wrap;gap:8px;margin-top:16px}.actions button{background:#ebf3ee}.actions .primary{background:#176553}.stats{display:flex;justify-content:space-around;text-align:center;margin:15px 0}.stats b{font:30px Georgia;color:#136953}.note{font-size:14px;padding-top:18px;color:#66746a}dialog{border:none;border-radius:22px;color:inherit;width:min(94%,500px);max-height:90dvh;padding:24px}dialog::backdrop{background:#102e2977}input,textarea,select{background:white;border-radius:10px;border:1px solid #b5c8bf;padding:10px;width:100%;margin-top:4px}textarea{min-height:125px;resize:vertical}label{display:block;margin:14px 0}form>.primary{width:100%;margin-top:17px}p{white-space:pre-wrap;overflow-wrap:anywhere}.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.menu button{background:#eff4ed;min-height:70px}#msg{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#193e35;color:white;border-radius:14px;padding:10px 20px;pointer-events:none;width:max-content;max-width:90%}#msg:empty{display:none}.wide{margin:20px auto;max-width:760px}.wide section{margin-bottom:16px}button.person{text-align:left;justify-content:flex-start;padding:0;font-size:18px;color:inherit;min-width:0}.person span{overflow-wrap:anywhere}.person small{font-weight:400}.row h2{display:flex;align-items:center;gap:10px}.plain{padding:4px}.headline{margin-bottom:5px}
+@media(max-width:850px){nav{position:fixed;bottom:0;left:0;right:0;background:white;justify-content:space-around;border-top:1px solid #dee5dd;padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:3;gap:0}nav button:not(.plus){flex-direction:column;gap:1px;font-size:14px;padding:5px 16px}.grid{grid-template-columns:1fr;gap:16px}.stack{gap:16px}main{margin-top:20px;max-width:620px}section,article{padding:18px}.logo,h2{font-size:20px}h1{font-size:26px}article h2{font-size:25px}header{padding:9px 5%}.bar,.row{gap:8px}button{padding:8px 10px}.avatar{width:39px;height:39px}.headline{align-items:flex-start;flex-direction:column}.headline small{font-size:14px}dialog{padding:18px}.menu button{padding:6px;font-size:15px}.date{width:44px}.item small{font-size:14px}}
+a{color:#176553}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #176553;outline-offset:3px}.quick{display:grid;gap:12px;margin-top:16px}.quick a{padding:8px 0}.profile{width:46px;height:46px;border-radius:50%;object-fit:cover}.stats{gap:8px;flex-wrap:wrap}.stats>div{min-width:90px}
+</style>
+<header><div class="row logo" id="brand"></div><nav></nav><button class="soft" id="switch" onclick="switchMode()">示範版 ⚙</button></header><main></main><dialog><form></form></dialog><div role="status" id="msg"></div>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const paths=['M3 19h18M5 15a7 7 0 0 1 14 0M2 15h20M12 2v3M3 6l2 2M21 6l-2 2','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M12 4v16M4 12h16','M12 21C-8 8 6 -1 12 7 18 -1 32 8 12 21Z','M2 20v-2a6 5 0 0 1 12 0v2M8 11a4 4 0 1 0 0-8 4 4 0 1 0 0 8M16 4q6 3 0 7M17 14q5 1 5 6','M3 7h18v14H3ZM7 3v6M17 3v6M3 12h18','M3 19V9M10 19V4M17 19v-7M1 21h21']
+const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'
+const art=`<svg class="scene" viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c5dfd9"/><stop offset=".6" stop-color="#f8e7c7"/></linearGradient><linearGradient id="mist"><stop stop-color="#f2f3df"/><stop offset=".38" stop-color="#f2f3df" stop-opacity=".94"/><stop offset=".8" stop-color="#f2f3df" stop-opacity="0"/></linearGradient></defs><path fill="url(#sky)" d="M0 0H600V260H0Z"/><circle fill="#fff5ce" cx="465" cy="82" r="44"/><path fill="#adc5af" d="M0 170L340 80 385 111 425 105 490 142 550 96 600 73V260H0"/><path fill="#7fa99b" d="M0 200L280 104Q395 120 472 176L600 112V260H0"/><path fill="#c6dcd0" d="M0 166H600V260H0"/><path fill="#f3e7bf" d="M460 166l39 6-70 5 65 6-145 15 105-16-50-4 60-7-25-3Z"/><path fill="#427e70" d="M600 116Q565 126 546 150T478 181Q560 182 600 203Z"/><path fill="#225948" d="M600 162Q543 206 455 215T280 260H600Z"/><g fill="#20594d">${Array.from({length:24},(_,i)=>'<path transform="translate('+(431+i*8)+' '+(227-i*1.1-i*i*.055)+') scale('+(0.3+(i*7%13)/20+i*.018)+')" d="M0 -62L-9 -34H-5L-14 -15H-9L-17 1H17L9 -15H14L5 -34H9Z"/>').join('')}</g><path fill="none" stroke="#41675e" stroke-width="2" d="M357 57q8-2 14 5 4-9 12-10M391 40q5-1 9 4 2-6 8-7"/><path fill="url(#mist)" d="M0 0H600V260H0Z"/></svg>`
+const day=(n=0)=>{let d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const seed=()=>({people:[{name:'王弟兄',note:'週四一起讀約翰福音',pray:true},{name:'林姊妹',note:'為家人得救代禱',pray:true},{name:'陳先生',note:'願意參加小排聚會',pray:false}],events:['小排聚會','校園福音開展','共同追求'].map((name,i)=>({name,time:day(i+1)+(i===1?'T16:00':'T19:30'),place:['陳弟兄家','校門口','線上'][i],join:i===0})),reading:'約翰福音十五章',notes:{},logs:[{date:day(),type:'接觸',p:2}],drafts:{}})
+let db=seed(),tab=0,local=true,key='church-demo-v1',dialog=$('dialog'),form=$('form'),timer
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{local=false}
+const btn=(label,action,c='')=>`<button type="button" class="${c}" onclick="${action}">${label}</button>`
+function go(i){tab=i;dialog.close();render();window.scrollTo(0,0)}
+function save(msg='已儲存'){try{localStorage.setItem(key,JSON.stringify(db))}catch{local=false}dialog.close();render();$('#msg').textContent=local?msg:'僅保留於本次開啟期間';clearTimeout(timer);timer=setTimeout(()=>$('#msg').textContent='',2400)}
+function pop(title,html,fn,ok='儲存'){form.innerHTML='<div class="bar"><h2>'+esc(title)+'</h2>'+btn('關閉','dialog.close()','plain')+'</div>'+html+(fn?'<button class="primary">'+ok+'</button>':'');form.onsubmit=e=>{e.preventDefault();if(fn)fn(Object.fromEntries(new FormData(form)))};if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+const field=(label,name,val='',type='text')=>`<label>${label}${type==='area'?'<textarea name="'+name+'">'+esc(val)+'</textarea>':'<input required maxlength="90" name="'+name+'" type="'+type+'" value="'+esc(val)+'">'}</label>`
+const title=(i,t,b='')=>'<div class="bar"><div class="row"><h2>'+icon(i)+t+'</h2></div>'+b+'</div>'
+const log=(type,p,note='',event)=>db.logs.push({type,p,note,event,date:day()})
+const week=()=>day(-((new Date().getDay()+6)%7))
+function totals(){let logs=db.logs.filter(l=>l.date>=week()&&l.date<=day());return ['開展','接觸','家聚會'].map(t=>[t,t==='接觸'?new Set(logs.filter(l=>l.type===t).map(l=>l.p)).size:logs.filter(l=>l.type===t).length,t==='接觸'?'人':'次'])}
+
+function people(all=false){return db.people.map((p,i)=>{if(!all&&!p.pray)return '';let done=db.logs.some(l=>l.type==='代禱'&&l.date===day()&&l.p===i);return '<div class="bar item">'+btn('<b class="avatar">'+esc(p.name[0])+'</b><span>'+esc(p.name)+'<small>'+esc(p.note)+'</small></span>','person('+i+')','person')+btn(all?'查看 ›':done?'已代禱 ✓':'代禱',all||done?'person('+i+')':'pray('+i+')','soft')+'</div>'}).join('')||'<p>從牧養卡加入代禱對象。</p>'}
+function pray(i){log('代禱',i);save('已記下今天的代禱')}
+function events(all=false){return db.events.map((e,i)=>({...e,i})).filter(e=>all||e.time>=day()).sort((a,b)=>a.time.localeCompare(b.time)).slice(0,all?Infinity:3).map(e=>'<div class="bar item"><div class="row"><div class="date"><small>'+Number(e.time.slice(5,7))+' 月</small>'+esc(e.time.slice(8,10))+'</div><div><h3>'+esc(e.name)+'</h3><small>'+esc(e.time.slice(11))+' · '+esc(e.place)+'</small></div></div>'+btn(e.join?'已登記':'詳情 ›','eventPage('+e.i+')','soft')+'</div>').join('')||'近期沒有聚會'}
+function render(){
+$('#brand').innerHTML=icon(1)+'我的召會生活'
+$('nav').innerHTML=['今日','追求','新增','牧養','配搭'].map((t,i)=>btn(icon(i)+(i===2?'<span style="position:absolute;clip-path:inset(100%)">新增</span>':t),i===2?'menu()':'go('+i+')',i===2?'plus':i===tab?'active':'')).join('')
+let n=db.notes[day()],read='<article>'+art+'<small>今日共同追求</small><h2>'+esc(db.reading)+'</h2><small>'+(n?'已讀 · 今天的享受已保留':'第三小排　·　聖經共讀')+'</small>'+btn(n?'查看享受 ›':'記下讀經享受 ›','reading()','primary')+'</article>'
+let stats='<section>'+title(6,'本週服事',btn('週報草稿 ›','report()','plain'))+'<div class="stats">'+totals().map(([t,v,u])=>'<div><b>'+v+'</b> '+u+'<small>'+t+'</small></div>').join('')+'</div>'+btn('＋ 記錄服事','record()','soft')+'</section>'
+let list='<section>'+title(5,tab===0?'近期聚會':'聚會與行動',btn('＋ 建立','newEvent()','plain'))+events(tab===4)+'</section>'
+let head='<div class="bar headline"><h1>'+(['晨光弟兄，平安','共同追求','','我的牧養','聚會與配搭'][tab])+'</h1><small>'+new Date().toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'})+'　／　第三小排</small></div>'
+$('main').innerHTML=head+(tab===0?'<div class="grid"><div class="stack">'+read+'<section>'+title(3,'今日代禱',btn('全部牧養 ›','go(3)','plain'))+people()+'</section></div><div class="stack">'+list+stats+'</div></div>':tab===3?'<div class="wide"><section>'+title(3,'牧養名單',btn('＋ 新增接觸','add()','soft'))+people(true)+'</section></div>':tab===4?'<div class="grid">'+list+'<div>'+stats+'</div></div>':'<div class="wide">'+read+'<section>'+title(1,'共讀進度',btn('更換篇章','change()'))+btn('製作共讀圖卡','card(db.reading)','soft')+'</section><section><h2>我的享受</h2>'+ (Object.entries(db.notes).reverse().map(([d,x])=>'<div class="item"><small>'+esc(d)+' · '+esc(x.title)+'</small><p>'+esc(x.text)+'</p></div>').join('')||'讀完後，記下今天所享受的一句話。')+'</section></div>')+'<p class="note"><button onclick="settings()">示範設定</button>示範資料 · '+(local?'僅存此瀏覽器':'關閉後可能遺失')+' · 尚未連接 LINE，請用化名試填。</p>'
+}
+function menu(){pop('快速建立','<div class="menu">'+[['新增接觸','add()'],['記錄服事','record()'],['建立聚會','newEvent()'],['網頁圖卡','card()'],['讀經享受','reading()'],['問候信','letter()'],['加入代禱','pick()'],['週報草稿','report()']].map(x=>btn(...x)).join('')+'</div>')}
+function pick(){pop('選擇牧養對象',db.people.map((p,i)=>btn(esc(p.name)+(p.pray?' · 已加入':''),'db.people['+i+'].pray=true;save()')).join(''))}
+function reading(){pop(db.reading,field('今天的享受','text',db.notes[day()]?.text,'area'),x=>{db.notes[day()]={title:db.reading,text:x.text};save('已記下今日追求');if(x.text)pop('今日享受','<p>'+esc(x.text)+'</p><div class="actions">'+btn('製作圖卡','card(db.reading,db.notes[day()].text)')+btn('寫入問候信','letter(-1,db.notes[day()].text)')+'</div>')},'標記已讀並儲存')}
+function change(){pop('設定共讀進度',field('篇章或書報','name',db.reading)+'<small>新進度從今天開始。若今天已記錄，請先保留原有享受。</small>',x=>{if(db.notes[day()]){db.notes[day()+' · '+Date.now().toString().slice(-5)]=db.notes[day()];delete db.notes[day()]}db.reading=x.name;save()})}
+function add(){pop('新增接觸',field('稱呼（請用化名）','name')+field('下次關心或代禱事項','note','','area')+'<label><input style="width:auto" type="checkbox" name="pray" checked> 加入今日代禱</label>',x=>{let i=db.people.length;db.people.push({...x,pray:!!x.pray});log('接觸',i,x.note);save();person(i)})}
+function person(i){let p=db.people[i];pop(p.name,'<p>'+esc(p.note)+'</p><div class="actions">'+btn(p.pray?'移出代禱':'加入代禱','db.people['+i+'].pray=!db.people['+i+'].pray;save()')+btn('寫問候信','letter('+i+')')+btn('邀約聚會','invite('+i+')')+btn('記錄服事','record('+i+')')+btn('分享共讀','card(db.reading)')+btn('更新近況','edit('+i+')')+'</div><h3 style="margin-top:22px">接觸歷程</h3>'+db.logs.filter(l=>l.p===i).reverse().map(l=>'<div class="item"><small>'+esc(l.date)+' · '+esc(l.type)+'</small><p>'+esc(l.note)+'</p></div>').join(''))}
+function edit(i){pop('更新近況',field('關心或代禱事項','note',db.people[i].note,'area'),x=>{db.people[i].note=x.note;save();person(i)})}
+function options(items,id){return items.map((x,i)=>'<option value="'+i+'" '+(id===i?'selected':'')+'>'+esc(x.name)+'</option>').join('')}
+function record(i=0){pop('記錄今日服事','<label>類別<select name="type" onchange="this.form.elements.p.disabled=this.value===\'開展\'"><option>接觸</option><option>家聚會</option><option>開展</option></select></label><label>對象<select name="p">'+options(db.people,i)+'</select></label>'+field('紀錄','note','','area'),x=>{log(x.type,x.type==='開展'?undefined:+x.p,x.note);save('已更新本週服事')})}
+function letter(i=-1,quote=''){pop('問候信草稿','<label>收信人<select name="p">'+options(db.people,i)+'</select></label>'+field('信件內容','body',quote?'今天讀經時，想與你分享這段享受。\n'+quote:'最近好嗎？想起你，盼望有機會再一起坐坐。','area')+'<small>僅存草稿，不會寄出。</small>',x=>{let body=db.people[x.p].name+'，平安！\n'+x.body;log('問候信草稿',+x.p,body);save();copyView(body)},'儲存並預覽')}
+function copyView(body){pop('分享前預覽',field('可自行複製至 LINE','copy',body,'area')+btn('複製文字','copyText()','primary'))}
+async function copyText(){let a=form.elements.copy;a.select();try{await navigator.clipboard.writeText(a.value);form.querySelector('.primary').textContent='已複製'}catch{form.querySelector('.primary').textContent='請手動複製選取文字'}}
+function newEvent(){pop('建立聚會',field('聚會名稱','name')+field('時間','time',day(1)+'T19:30','datetime-local')+field('地點','place'),x=>{db.events.push({...x,join:false});save();eventPage(db.events.length-1)})}
+const details=e=>e.time.replace('T',' ')+'　'+e.place
+function eventPage(i){let e=db.events[i];pop(e.name,'<p>'+esc(details(e))+'</p><div class="actions">'+btn(e.join?'取消我的登記':'我要登記','db.events['+i+'].join=!db.events['+i+'].join;save()')+btn('製作邀請圖卡','eventCard('+i+')')+btn('新增接觸','add()')+'</div><small>此處登記只供個人試用，未送至主辦單位。</small>')}
+function eventCard(i){let e=db.events[i];card(e.name,details(e))}
+function invite(i){pop('準備邀約',db.events.map((e,j)=>e.time>=day()?btn(esc(e.name+' · '+e.time.slice(5,10)),'makeInvite('+i+','+j+')'):'').join('')+btn('建立新聚會','newEvent()','soft'))}
+function makeInvite(i,j){let e=db.events[j],body=db.people[i].name+'，平安！邀請你一同參加'+e.name+'。\n'+details(e);log('邀約草稿',i,body,j);save();copyView(body)}
+function report(){let w=week(),body=db.drafts[w]??('本週服事紀錄　'+w+' 起\n'+totals().map(x=>x.join(' ')).join('\n')+'\n\n服事交通與下週負擔\n');pop('本週工作回報',field('個人草稿 · 不含私人筆記','body',body,'area')+'<small>儲存後保留手動修改。依最新統計更新數字，可按下方按鈕。</small>'+btn('更新統計','refreshReport()','soft'),x=>{db.drafts[w]=x.body;save();copyView(x.body)},'儲存並預覽')}
+function refreshReport(){let a=form.elements.body;for(let [t,v,u] of totals()){let r=new RegExp('^'+t+' +[0-9]+ +'+u,'m'),s=t+' '+v+' '+u;a.value=r.test(a.value)?a.value.replace(r,s):a.value+'\n'+s}}
+function settings(){pop('示範版設定','<p>目前使用虛構人物與聚會。資料僅保留於此瀏覽器，請勿填寫真實個資。未連接 LINE 帳號或正式週報。</p>'+btn('重設示範資料','resetDemo()','soft'))}
+function resetDemo(){pop('重設示範資料','本機新增的示範內容將清除。',()=>{db=seed();tab=0;save('已重設')},'確認重設')}
+
+function card(name='',note=''){pop('製作分享圖卡',field('標題','name',name)+field('內容或網頁網址','text',note,'area')+'<small>網址可另外複製至 LINE 訊息。</small>',x=>{
+let c=document.createElement('canvas'),g=c.getContext('2d');c.width=1080
+function lines(s,f){g.font=f;let out=[],row='';for(let ch of s){if(ch==='\n'||g.measureText(row+ch).width>914){out.push(row);row=''}if(ch!=='\n')row+=ch}return [...out,row]}
+let a=lines(x.name,'bold 60px serif'),b=lines(x.text,'42px sans-serif');if(a.length+b.length>40){pop('內容過長','請縮短至 40 行以內。'+field('原文','copy',x.text,'area')+btn('返回修改','card(form.dataset.title,form.elements.copy.value)'));form.dataset.title=x.name;return}
+c.height=Math.max(650,300+a.length*86+b.length*66);g.fillStyle='#f6f2e5';g.fillRect(0,0,c.width,c.height);g.fillStyle='#165949';g.fillRect(0,0,1080,26);g.font='34px sans-serif';g.fillText('我的召會生活',80,112);let y=230;g.font='bold 60px serif';for(let t of a){g.fillText(t,80,y);y+=86}g.font='42px sans-serif';for(let t of b){g.fillText(t,80,y+18);y+=66}
+pop('圖卡預覽','<div id="canvas"></div><a download="church-life.png" href="'+c.toDataURL()+'">下載 PNG 圖卡</a>'+field('分享文字','copy',x.name+'\n'+x.text,'area')+btn('複製文字','copyText()','primary'));c.style.width='100%';$('#canvas').append(c)
+},'預覽圖卡')}
+const LIFF_ID='2012412693-K2VCP44U'
+const apps=["2012412693-u3yd2OOT","2012412693-N5PzMPFM","2012412693-a7phfbWa","2012412693-IKxGZtWK","2012412693-IhnpCNtr","2012412693-oJoL0N7l"]
+const keys=['outreach','readTogether','signup','linkCard','loveLetter','weeklyReport']
+const modules=['開展隊記錄彙整代禱平台','聖經書報共同追求','活動登記圖卡','網頁圖卡平台','流通神聖的愛','全時間工作回報']
+const lineURL=(i,params={})=>'https://liff.line.me/'+apps[i]+'?'+new URLSearchParams(params)
+let online=false,epoch=0,initialized=false,hubResults={},profileName='',profilePicture='',cleared=false
+function showHub(){
+ dialog.close();online=true;epoch++
+ $('#brand').innerHTML=icon(1)+'我的召會生活';$('nav').innerHTML='';$('#switch').textContent='體驗示範版'
+ $('main').innerHTML='<div class="headline bar"><h1>今天的召會生活</h1><small>LINE 協作</small></div><div class="grid"><div class="stack"><article>'+art+'<small>與同伴一同追求</small><h2>一起讀經、讀書報</h2>'+btn('預備共讀計畫 ›','prepare(1)','primary')+'</article><section>'+title(5,'邀約與配搭')+'<p class="muted">先排好聚會或開展時段，再帶入 LINE 登記圖卡。</p><div class="actions">'+btn('建立時段接龍','prepare(2)','primary')+'</div></section><section><h2>六個 LINE 平台快速入口</h2><div class="quick">'+modules.map((m,i)=>'<a href="'+lineURL(i)+'" rel="noopener noreferrer">'+esc(m)+'</a>').join('')+'</div></section></div><div class="stack"><section>'+title(4,'我的 LINE 進度')+'<div id="identity"></div></section><section><h2>今日六站總覽</h2><div id="overview" class="stats"></div></section><div id="summaries" class="stack"></div></div></div><p class="note">請勿在計畫名稱和時段填寫個人資料。預填內容會放在 LINE 網址，最後由你在原平台確認。</p>'
+ drawIdentity();drawResults();window.scrollTo(0,0)
+}
+function switchMode(){if(!online){showHub();if(!cleared&&initialized&&liff.isLoggedIn()) refreshHub();return}epoch++;online=false;$('#switch').textContent='LINE 協作';go(0)}
+function drawIdentity(){
+ const box=$('#identity');if(!box)return
+ if(cleared || !initialized || !liff.isLoggedIn()){box.innerHTML='<p>登入後可讀取六站的個人進度與活動。</p>'+btn('以 LINE 登入並讀取六站進度','connect()','primary');return}
+ let image='';try{if(profilePicture && new URL(profilePicture).protocol==='https:')image='<img class="profile" src="'+esc(profilePicture)+'" alt="" referrerpolicy="no-referrer">'}catch{}
+ box.innerHTML='<div class="row">'+image+'<p>'+esc(profileName||'您好')+'，平安</p></div><div class="actions">'+btn('更新全部進度','refreshHub()','primary')+btn('登出 LINE','logoutLine()')+'</div>'
+}
+function drawResults(){
+ if(!online)return
+ const vals=Object.values(hubResults).filter(r=>r.ok).flatMap(r=>r.items)
+ const nums=[(hubResults.readTogether?.items||[]).filter(i=>i.status==='pending').length,(hubResults.weeklyReport?.items||[]).filter(i=>i.status==='pending').length,vals.filter(i=>i.status==='active').length,vals.length]
+ $('#overview').innerHTML=nums.map((n,i)=>'<div><b>'+n+'</b><small>'+['今日待打卡共讀','本週待回報','進行中項目','總項目數'][i]+'</small></div>').join('')
+ $('#summaries').innerHTML=modules.map((m,i)=>{let r=hubResults[keys[i]];let content=!r?'<small>登入後可讀取個人項目。</small>':r.loading?'<small>讀取中…</small>':!r.ok?'<small>讀取未成功，請稍後重整。</small>':r.items.length?r.items.map(item=>{let url;try{url=new URL(item.url);if(url.origin!=='https://liff.line.me'||url.pathname!=='/'+apps[i])throw Error()}catch{return ''}return '<div class="item"><a href="'+esc(url.href)+'" rel="noopener noreferrer">'+esc(item.title||'未命名')+'</a><small>'+esc(item.detail)+(item.badge?' · '+esc(item.badge):'')+'</small></div>'}).join(''):'<small>目前沒有項目，前往平台開始使用。</small>';return '<section><div class="bar"><h3>'+esc(m)+'</h3>'+btn('重整','refreshHub('+i+')')+'</div><a href="'+lineURL(i)+'" rel="noopener noreferrer">前往平台</a>'+content+'</section>'}).join('')
+}
+async function logoutLine(){epoch++;hubResults={};profileName='';profilePicture='';if(initialized&&liff.isLoggedIn()){if(liff.isInClient()){cleared=true;showHub();$('#identity').insertAdjacentText('beforeend','LINE 內無法登出，已清除畫面。');return}liff.logout()}showHub()}
+function prepare(i){
+ let read=i===1
+ pop(read?'預備共讀計畫':'建立時段接龍',field(read?'計畫名稱':'聚會或行動名稱','title')+(read?'<label>共讀內容<select name="kind"><option value="book">書報</option><option value="bible">聖經</option></select></label>'+field('書名（聖經請在下一步選範圍）','book','','area')+field('小排或群組（選填）','tag','','area'):'<label>地點（選填）<input name="place" maxlength="80"></label><label>時段，每行一項<textarea required name="slots" maxlength="380" placeholder="週四 16:00–17:00"></textarea></label>')+'<small>僅預填公開內容，請勿填姓名、電話或私人地址。</small><small id="warning" role="alert"></small>',x=>{
+ let params
+ let title=x.title.trim()
+ if(!title||title.length>40){$('#warning').textContent='請輸入 1 至 40 字名稱';return}
+ if(read)params={new:'1',kind:x.kind,title,tag:x.tag.trim().slice(0,30),book:x.kind==='book'?x.book.trim().slice(0,80):''}
+ else{
+ let slots=x.slots.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+ if(!slots.length||slots.length>5||slots.some(s=>s.length>60)){$('#warning').textContent='請填 1 至 5 個時段，每項最多 60 字';return}
+ let bytes=new TextEncoder().encode(JSON.stringify({title,slots,place:x.place.trim()}))
+ params={prefill:btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}
+ }
+ const url=lineURL(i,params)
+ if(url.length>1900){$('#warning').textContent='內容太長，請縮短後再試。';return}
+ pop('確認預填內容','<h3>'+esc(title)+'</h3><p>'+esc(read?[params.tag,params.book].filter(Boolean).join(' · '):x.place+'\n'+x.slots)+'</p><p class="note">到原平台登入後再確認。此步驟不會送出邀請。</p><a class="primary" style="display:block;text-align:center;padding:12px;border-radius:12px;margin-top:14px" href="'+esc(url)+'" rel="noopener noreferrer">前往 LINE '+(read?'共同追求':'活動登記')+'</a>')
+ },'預覽')
+}
+async function connect(){
+ cleared=false
+ try{if(!initialized){await liff.init({liffId:LIFF_ID});initialized=true}if(!liff.isLoggedIn()){liff.login({redirectUri:location.origin+'/'});return}await refreshHub()}catch{if(online)$('#identity').textContent='LINE 登入未完成，請重新整理頁面再試。'}
+}
+async function refreshHub(index){
+ if(!initialized||!liff.isLoggedIn()){await connect();return}
+ const current=epoch, token=liff.getIDToken();if(!token){$('#identity').textContent='無法取得登入憑證，請重新登入。';return}
+ if(index===undefined){try{const profile=await liff.getProfile();profileName=profile.displayName||'';profilePicture=profile.pictureUrl||''}catch{}if(current!==epoch||!online)return;drawIdentity()}
+ const targets=index===undefined?keys:[keys[index]];targets.forEach(k=>hubResults[k]={loading:true,ok:false,items:[]});drawResults()
+ try{
+ const res=await fetch('/api/hub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:token,...(index===undefined?{}:{platform:keys[index]})}),credentials:'omit',cache:'no-store'})
+ if(!res.ok)throw Error();const data=await res.json();if(current!==epoch||!online)return
+ for(const k of targets){const result=data.platforms?.[k];hubResults[k]=result||{ok:false,items:[]};if(!profileName&&result?.displayName)profileName=result.displayName}
+ drawIdentity();drawResults()
+ }catch{if(current===epoch&&online){targets.forEach(k=>hubResults[k]={ok:false,items:[]});drawResults()}}
+}
+showHub()
+;(async()=>{try{if(!window.liff)throw Error();await liff.init({liffId:LIFF_ID});initialized=true;if(liff.isLoggedIn())await refreshHub();else drawIdentity()}catch{if(online)$('#identity').innerHTML='<p>LINE 載入未完成，請檢查網路後再試。</p>'+btn('重新嘗試','connect()','soft')}})()
+</script></html>
